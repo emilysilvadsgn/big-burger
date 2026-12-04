@@ -1,0 +1,22 @@
+name = "burger-store-api"
+main = "worker.js"
+compatibility_date = "2026-11-27"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "burger-store-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "PRODUCT_IMAGES"
+bucket_name = "burger-store-images"
+
+[vars]
+STORE_SLUG = "big-burguer"
+APP_ORIGIN = "https://SEU-DOMINIO.com"
+# Configure secrets separately with `wrangler secret put MP_ACCESS_TOKEN`
+# and `wrangler secret put MP_WEBHOOK_SECRET`.
+
+# Configure os secrets administrativos com `wrangler secret put ADMIN_EMAIL`
+# e `wrangler secret put ADMIN_PASSWORD_HASH`. Sessões são armazenadas e revogadas no D1.
+# Gere ADMIN_PASSWORD_HASH com PBKDF2-SHA256 (instruções no README).

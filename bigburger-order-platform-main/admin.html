@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0b"><title>Administração · BIG BURGUER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<main class="admin-shell">
+ <header class="admin-top"><a href="./index.html" class="brand">BIG <b>BURGUER</b></a><span id="sessionLabel">ÁREA RESTRITA</span></header>
+ <section id="loginView" class="login-card">
+  <span class="eyebrow">ACESSO RESTRITO</span><h1>Painel administrativo</h1><p>Entre com suas credenciais de administrador para gerenciar a loja.</p>
+  <form id="loginForm"><label>E-mail<input type="email" name="email" autocomplete="username" required placeholder="admin@sualoja.com"></label><label>Senha<input type="password" name="password" autocomplete="current-password" required placeholder="Sua senha"></label><button class="primary" type="submit">Entrar no painel</button><p class="feedback" id="loginFeedback" role="alert"></p></form>
+  <a class="back-link" href="./index.html">← Voltar para a loja</a>
+ </section>
+ <section id="dashboardView" hidden>
+  <div class="page-heading"><div><span class="eyebrow">GESTÃO DA LOJA</span><h1>Produtos</h1><p>Cadastre, edite, fotografe e controle a disponibilidade dos itens.</p></div><button class="secondary" id="logoutBtn">Sair</button></div>
+  <div class="toolbar"><strong id="productCount">0 produtos</strong><button class="primary" id="newProductBtn">+ Novo produto</button></div>
+  <div id="productList" class="product-list"></div>
+ </section>
+</main>
+<div class="overlay" id="editorOverlay" hidden><section class="editor-card">
+ <div class="editor-head"><div><span class="eyebrow">CADASTRO DO CARDÁPIO</span><h2 id="editorTitle">Novo produto</h2></div><button class="icon-close" id="closeEditor" aria-label="Fechar">×</button></div>
+ <form id="productForm">
+  <input type="hidden" name="id"><input type="hidden" name="image_key">
+  <div class="form-grid">
+   <label class="wide">Nome do produto<input name="name" required maxlength="120" placeholder="Ex.: Big Clássico"></label>
+   <label>Categoria<input name="category" list="categoryOptions" required placeholder="Hambúrgueres"><datalist id="categoryOptions"></datalist></label>
+   <label>Preço (R$)<input name="price" type="number" min="0" step="0.01" required placeholder="29,90"></label>
+   <label class="wide">Descrição<textarea name="description" rows="3" maxlength="1000" placeholder="Descreva os ingredientes e diferenciais"></textarea></label>
+   <div class="wide options-editor"><div class="options-heading"><span class="field-label">Opções, ingredientes e adicionais</span><button type="button" class="secondary" id="addOptionGroup">+ Grupo de opções</button></div><p class="help-text">Crie escolhas obrigatórias (como sabor) ou adicionais opcionais com seus preços.</p><div id="optionGroups"></div></div>
+   <div class="wide"><span class="field-label">Foto do produto</span><label class="upload-box" for="productImage"><img id="imagePreview" alt="Prévia da foto" hidden><span id="uploadPrompt">＋<b>Enviar foto</b><small>JPG, PNG, WebP ou AVIF · até 5 MB</small></span><input id="productImage" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></label></div>
+   <label class="check"><input type="checkbox" name="available" checked> Produto disponível</label>
+   <label class="check"><input type="checkbox" name="featured"> Destacar produto</label>
+  </div>
+  <p class="feedback" id="editorFeedback" role="alert"></p>
+  <div class="editor-actions"><button type="button" class="secondary" id="cancelEditor">Cancelar</button><button type="submit" class="primary" id="saveProductBtn">Salvar produto</button></div>
+ </form>
+</section></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="admin.js"></script>
+</body></html>

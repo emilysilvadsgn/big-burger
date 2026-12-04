@@ -1,0 +1,14 @@
+FOTOS DOS PRODUTOS — BIG BURGUER
+
+Coloque aqui as fotografias reais, preferencialmente em WebP e formato quadrado.
+Use estes nomes exatos:
+- big-classico.webp
+- duplo-defumado.webp
+- crocante-bbq.webp
+- batata-da-casa.webp
+- aneis-de-cebola.webp
+- refrigerante-lata.webp
+- milk-shake.webp
+- combo-big.webp
+
+O app.js já aponta para esses caminhos. Não precisa alterar o código ao adicionar as fotos.

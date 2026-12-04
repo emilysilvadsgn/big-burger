@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0b0b" />
+  <meta name="description" content="BIG BURGUER: hambúrguer artesanal, ingredientes selecionados e pedidos online." />
+  <title>BIG BURGUER — Peça online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* Hero: vídeo integral, sem textura artificial e sem corte agressivo */
+    .topbar {
+      position: absolute !important;
+      z-index: 30 !important;
+      top: 34px;
+      left: 0;
+      right: 0;
+      width: auto;
+      background: transparent !important;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      border-bottom: 1px solid rgba(255,255,255,.13);
+      box-shadow: 0 8px 30px rgba(0,0,0,.12);
+    }
+    .hero.hero-cinematic {
+      position: relative !important;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 680px;
+      height: clamp(680px, 56.25vw, 900px);
+      background: #080304;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: left;
+      padding-bottom: 112px;
+    }
+    .hero-video-bg {
+      position: absolute !important;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: right center;
+      pointer-events: none;
+      background: #080304;
+    }
+    .hero-video-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg,
+          rgba(5,2,3,.88) 0%,
+          rgba(5,2,3,.68) 27%,
+          rgba(5,2,3,.22) 48%,
+          rgba(5,2,3,0) 72%),
+        linear-gradient(0deg, rgba(5,2,3,.34), transparent 26%);
+    }
+    .hero.hero-cinematic .hero-motion-bg { display: none !important; }
+    .hero.hero-cinematic .hero-copy,
+    .hero.hero-cinematic .hero-scroll-cue {
+      position: relative;
+      z-index: 2;
+    }
+    .hero.hero-cinematic .hero-copy {
+      width: min(650px, calc(100% - 48px));
+      max-width: 650px;
+      margin: 0 auto 0 max(0px, calc((100% - 1160px) / 2));
+      align-items: flex-start;
+      text-align: left;
+    }
+    .hero.hero-cinematic .hero-copy h1 {
+      max-width: 650px;
+      font-size: clamp(48px, 6vw, 88px);
+      line-height: .98;
+      text-align: left;
+      text-wrap: balance;
+    }
+    .hero.hero-cinematic .hero-copy > p {
+      max-width: 480px;
+      margin: 0;
+      text-align: left;
+    }
+    .hero.hero-cinematic .hero-actions { justify-content: flex-start; }
+    /* Benefícios integrados ao rodapé da hero, com vidro translúcido */
+    .hero-service-strip {
+      position: absolute !important;
+      z-index: 3;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      width: min(1160px, calc(100% - 64px)) !important;
+      max-width: 1160px;
+      margin: 0 !important;
+      padding: 17px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      background: rgba(255,255,255,.075) !important;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 18px;
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 12px 36px rgba(0,0,0,.2);
+    }
+    .hero-service-strip > div { display:flex; align-items:center; gap:12px; min-width:0; }
+    .hero-service-strip > div > span { color:#ff3158; font-size:25px; }
+    .hero-service-strip p { margin:0; display:flex; flex-direction:column; gap:3px; }
+    .hero-service-strip b { color:#fff; font-size:14px; }
+    .hero-service-strip small { color:rgba(255,255,255,.72); font-size:12px; }
+    .hero-scroll-cue { bottom: 132px; }
+    @media (max-width: 768px) {
+      .topbar { top: 32px; background: transparent !important; width: auto; padding-left: 15px; padding-right: 15px; }
+      .topbar .account-button { display: none; }
+      .topbar .top-actions { flex: 0 0 auto; }
+      .topbar .mobile-menu { display: block; flex: 0 0 40px; }
+      .hero.hero-cinematic {
+        min-height: 760px;
+        height: min(900px, 100svh);
+        padding-bottom: 190px;
+      }
+      .hero-video-bg {
+        object-fit: contain;
+        object-position: center top;
+      }
+      .hero.hero-cinematic .hero-copy {
+        width: min(560px, calc(100vw - 44px));
+        max-width: 560px;
+        margin: 0 auto 0 0;
+      }
+      .hero.hero-cinematic .hero-copy h1 {
+        max-width: 100%;
+        font-size: clamp(38px, 10.8vw, 58px);
+        line-height: 1;
+        white-space: nowrap;
+      }
+      .hero.hero-cinematic .hero-copy > p {
+        width: 100%;
+        max-width: calc(100vw - 44px);
+        overflow-wrap: break-word;
+      }
+      .hero-video-overlay {
+        background: linear-gradient(0deg,
+          rgba(5,2,3,.96) 0%,
+          rgba(5,2,3,.72) 42%,
+          rgba(5,2,3,.08) 100%);
+      }
+      .hero-service-strip {
+        width: calc(100% - 32px) !important;
+        bottom: 14px;
+        padding: 13px 15px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        border-radius: 14px;
+      }
+      .hero-service-strip > div > span { font-size:20px; }
+      .hero-service-strip b { font-size:12px; }
+      .hero-service-strip small { font-size:11px; }
+      .hero-scroll-cue { display:none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-video-bg { display:none; }
+      .hero.hero-cinematic { background:#100307; }
+    }
+  </style>
+
+</head>
+<body>
+  <div class="announcement">🍔 HOJE TEM PROMOÇÃO! Peça pelo nosso site e aproveite.</div>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="BIG BURGUER início"><img class="brand-logo" src="./assets/logo-big-burguer.png" alt="BIG BURGUER" style="display:block;height:42px;width:63px;max-width:63px;object-fit:contain;flex:0 0 auto;" /></a>
+    <nav class="desktop-nav"><a href="#inicio">Início</a><a href="#montar">Monte o seu</a><a href="#cardapio">Cardápio</a><a href="#ofertas">Ofertas</a><button class="text-button" id="ordersLink">Meus pedidos</button></nav>
+    <div class="top-actions"><button class="icon-button account-button" id="accountBtn" aria-label="Minha conta">♙</button><button class="cart-top" id="openCart">Sacola <span id="cartCount">0</span></button><button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button></div>
+  </header>
+  <main id="inicio">
+    <section class="hero hero-cinematic" aria-labelledby="hero-title">
+      <video class="hero-video-bg" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="./assets/hero-burger-loop.mp4" type="video/mp4">
+      </video>
+      <div class="hero-video-overlay" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <span class="hero-kicker">BIG BURGUER</span>
+        <h1 id="hero-title">A fome pede.<br><em>Você monta.</em></h1>
+        <p>Seu hambúrguer, suas regras. Escolha cada ingrediente e crie uma combinação tão única quanto a sua fome.</p>
+        <div class="hero-actions"><a class="primary-button hero-cta" href="#montar">MONTE SEU BIG BURGUER </span></a></div>
+              </div>
+      <a class="hero-scroll-cue" href="#montar" aria-label="Descer para montar seu hambúrguer"><span></span>DESLIZE PARA BAIXO</a>
+      <section class="service-strip hero-service-strip" aria-label="Vantagens da Big Burguer">
+        <div><span>◷</span><p><b>Feito na hora</b><small>Chega entre 30 a 40min</small></p></div>
+        <div><span>⌂</span><p><b>Entrega ou retirada</b><small>Você escolhe como receber</small></p></div>
+        <div><span>♡</span><p><b>Ingredientes selecionados</b><small>Comida de verdade, sem aditivos químicos</small></p></div>
+      </section>
+    </section>
+
+    <section class="builder-section wrap" id="montar">
+      <div class="builder-heading">
+        <div><h2>Monte seu hambúrguer<span>.</div>
+              </div>
+      <div class="builder-layout">
+        <div class="builder-preview-panel">
+          <div class="builder-preview-top"><span>SEU HAMBÚRGUER</span><span id="builderLayerCount">0 ingredientes</span></div>
+          <div class="burger-stage" id="burgerStage">
+            <div class="burger-empty"><span>🍔</span><b>Seu hambúrguer começa aqui</b><small>Selecione os ingredientes ao lado</small></div>
+            <div class="burger-stack" id="burgerStack" aria-live="polite"></div>
+          </div>
+          <div class="builder-selection">
+            <div class="builder-selection-head"><b>Seu pedido até agora</b><button type="button" id="clearBurger">Limpar tudo</button></div>
+            <div id="builderSelected" class="builder-selected"><span class="builder-empty-tag">Nenhum ingrediente selecionado</span></div>
+          </div>
+        </div>
+        <div class="builder-options-panel">
+          <div class="builder-options-head"><div><span class="eyebrow">ESCOLHA E ADICIONE</span><h3>Ingredientes</h3></div></div>
+          <div class="builder-categories" id="builderCategories">
+            <button class="builder-cat active" data-builder-cat="Todos">Todos</button>
+            <button class="builder-cat" data-builder-cat="Pães">Pães</button>
+            <button class="builder-cat" data-builder-cat="Carnes">Carnes</button>
+            <button class="builder-cat" data-builder-cat="Queijos">Queijos</button>
+            <button class="builder-cat" data-builder-cat="Complementos">Complementos</button>
+          </div>
+          <div class="builder-ingredient-grid" id="builderIngredients"></div>
+          <div class="builder-total-row"><div><small>VALOR DO SEU HAMBÚRGUER</small><strong id="builderTotal">R$ 0,00</strong></div><button type="button" class="primary-button" id="addCustomBurger" disabled>Adicionar à sacola <span>→</span></button></div>
+          <p class="builder-disclaimer">Os valores dos adicionais são editáveis e precisam ser confirmados pela loja antes de receber pedidos reais.</p>
+        </div>
+      </div>
+    </section>
+    <section class="menu-section wrap" id="cardapio">
+      <div class="section-heading"><div><span class="eyebrow">OU ESCOLHA DIRETAMENTE DO</span><h2>Nosso cardápio<span>.</span></h2></div><label class="search-box">⌕ <input id="searchInput" placeholder="Buscar no cardápio..." /></label></div>
+      <div class="category-row" id="categories"></div>
+      <div class="menu-layout"><div class="product-grid" id="productGrid"></div><aside class="desktop-cart" id="desktopCart"><div class="cart-heading"><h3>Sua sacola</h3><span id="desktopCartCount">0 itens</span></div><div id="desktopCartItems" class="cart-items empty-cart"><div class="empty-icon">♧</div><b>Sua sacola está vazia</b><small>Adicione algo delicioso para começar.</small></div><div class="cart-total"><span>Subtotal</span><b id="desktopSubtotal">R$ 0,00</b></div><button class="primary-button full" id="desktopCheckout" disabled>Continuar <span>→</span></button></aside></div>
+    </section>
+    <section class="promo wrap" id="ofertas"><div><span class="eyebrow">VALE A PENA EXPERIMENTAR</span><h2>Fome de combo?</h2><p>Junte seu burger favorito, acompanhamento e bebida.</p><a href="#cardapio" class="outline-button">Ver opções →</a></div><div class="promo-photo-placeholder" aria-label="Área reservada para fotografia real de um combo BIG BURGUER"><span>FOTO DO SEU COMBO</span><small>Adicione sua imagem em assets/products/</small></div></section>
+  </main>
+  <footer><div class="brand"><img class="brand-logo" src="./assets/logo-big-burguer.png" alt="BIG BURGUER" style="display:block;height:46px;width:69px;max-width:69px;object-fit:contain;flex:0 0 auto;" /></div><p>Feito com cuidado. Entregue com sabor.</p><small>© <span id="year"></span> BIG BURGUER. Loja online.</small></footer>
+  <div class="scrim" id="scrim"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Sacola"><div class="drawer-head"><div><span class="eyebrow">SEU PEDIDO</span><h2>Sacola</h2></div><button class="close-button" data-close>×</button></div><div id="drawerItems" class="drawer-items"></div><div class="drawer-bottom"><div class="subtotal-line"><span>Subtotal</span><b id="drawerSubtotal">R$ 0,00</b></div><button class="primary-button full" id="goCheckout">Ir para entrega e pagamento →</button><small>Frete calculado conforme seu endereço.</small></div></aside>
+  <section class="modal" id="productModal" role="dialog" aria-modal="true"><button class="close-button modal-close" data-close>×</button><div id="productModalContent"></div></section>
+  <section class="modal checkout-modal" id="checkoutModal" role="dialog" aria-modal="true"><button class="close-button modal-close" data-close>×</button><div id="checkoutContent"></div></section>
+  <section class="modal small-modal" id="accountModal" role="dialog" aria-modal="true"><button class="close-button modal-close" data-close>×</button><span class="eyebrow">BEM-VINDO DE VOLTA</span><h2>Seus pedidos, em um só lugar.</h2><p>Entre com seu telefone para consultar seus pedidos. A autenticação real será conectada na próxima etapa.</p><label>Telefone<input id="accountPhone" placeholder="(00) 00000-0000" /></label><button class="primary-button full" id="accountContinue">Continuar</button></section>
+  <section class="modal small-modal" id="ordersModal" role="dialog" aria-modal="true"><button class="close-button modal-close" data-close>×</button><span class="eyebrow">ACOMPANHE POR AQUI</span><h2>Meus pedidos</h2><div id="ordersList"></div></section>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
